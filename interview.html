@@ -11,7 +11,7 @@
   <main>
     <p class="eyebrow">Extras · Job interviews</p>
     <h1>AI engineer interview questions</h1>
-    <p class="lead">Twenty-one questions that come up again and again in interviews for AI engineering roles, answered
+    <p class="lead">Twenty-two questions that come up again and again in interviews for AI engineering roles, answered
       with what this book taught. Read the question, answer it out loud, then open the card and compare. Each answer
       links the chapter to reread.</p>
 
@@ -46,56 +46,56 @@
       <div class="qa-list">
         <details class="qa model"><summary><span class="qa-n">Q1</span><strong>What happens when you call an LLM API?</strong><em>Ch. 1</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you see a model as a next-token loop with a bill, not as a database that knows things.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>The prompt is split into tokens, pieces of words, and the model scores every possible next token.</li>
-              <li>One token is drawn from those scores, added to the text, and the loop repeats until a stop token or the length limit.</li>
-              <li>Prompt and answer share one context window, and you pay per token in and out, so long answers are slow and costly.</li>
-              <li>The API is stateless: a "conversation" is your code sending the history again on every call.</li>
+            <dt>They check</dt><dd>Whether you understand that the model writes one token at a time, and that you pay for every token.</dd>
+            <dt>Answer</dt><dd><p><strong>The model reads your text and writes the answer one small piece at a time, each time picking a likely next piece.</strong></p><ol>
+              <li>Your text is split into tokens: small pieces of words.</li>
+              <li>At each step the model scores every possible next token, one is picked and added to the text, and this repeats until the answer ends or reaches a length limit.</li>
+              <li>The prompt and the answer must fit in the model's context window, and you pay for the tokens in and the tokens out, so long answers are slower and cost more.</li>
+              <li>The API remembers nothing between calls. A conversation is your code sending the earlier messages again each time.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Why is a 150-token answer slower than a 10-token one?" Each token is one more trip round the loop.</dd>
-            <dt class="avoid">Avoid</dt><dd>"The model looks the answer up." It continues text; facts it was not given are guesses.</dd>
+            <dt>Follow-up</dt><dd>"Why is a long answer slower than a short one?" Each token is one more step, so 150 tokens take much longer than 10.</dd>
+            <dt class="avoid">Avoid</dt><dd>"The model looks the answer up." It does not search anything; it continues the text. A fact it was not given is a guess.</dd>
             <dt>Learn it</dt><dd><a href="01-llm-api.html">Chapter 1</a></dd>
           </dl></div></details>
 
         <details class="qa model"><summary><span class="qa-n">Q2</span><strong>What do temperature and top-p do, and what would you set them to?</strong><em>Ch. 1</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you know why the same prompt gives different answers, and how to make a test repeatable.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Temperature divides the scores before they become probabilities: low sharpens the favourite, high flattens the field; at 0 the model takes the top token.</li>
-              <li>Top-p keeps the smallest set of tokens whose probabilities add up to p and drops the unlikely tail.</li>
-              <li>Temperature 0 for extraction, classification and evals; higher for writing and ideas; top-p around 0.9 to 0.95, or the default.</li>
+            <dt>They check</dt><dd>Whether you know why the same prompt can give different answers, and how to make results more repeatable.</dd>
+            <dt>Answer</dt><dd><p><strong>Both control how random the choice of the next token is. They change variety, not knowledge.</strong></p><ol>
+              <li>Temperature: a low value makes the model stick to the most likely tokens; a high value lets unlikely tokens through more often. At 0 it takes the most likely token.</li>
+              <li>Top-p: the model picks only from the most likely tokens whose probabilities add up to p, for example 0.9, and ignores the rest.</li>
+              <li>Use temperature 0, or close to it, for extraction, classification and tests, and a higher value for creative writing. Usually change one of the two and leave the other at its default.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Is temperature 0 fully repeatable?" Not guaranteed: chapter 17 reran the same eval and got different results.</dd>
-            <dt class="avoid">Avoid</dt><dd>Treating temperature as a quality knob. It changes variety, not knowledge.</dd>
+            <dt>Follow-up</dt><dd>"Does temperature 0 give the same answer every time?" Not guaranteed with a hosted model. In this book, the same eval run twice at temperature 0 gave different results.</dd>
+            <dt class="avoid">Avoid</dt><dd>Lowering the temperature to fix wrong answers. It makes a wrong answer repeatable, not right.</dd>
             <dt>Learn it</dt><dd><a href="01-llm-api.html">Chapter 1</a>, <a href="17-evals.html">chapter 17</a></dd>
           </dl></div></details>
 
         <details class="qa model"><summary><span class="qa-n">Q3</span><strong>How do you structure a production prompt?</strong><em>Ch. 2</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That a prompt is a document your code assembles and versions, not a sentence typed once.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Fixed parts first: instructions (role, rules, the way out), then examples; then the parts that change per request: the retrieved context and the question; then a short refocus.</li>
-              <li>Order matters: models use the start and the end of a prompt best, so rules go first and are repeated last.</li>
-              <li>Say exactly what you want, including length and format; mark where each part starts and ends; give a way out: "if the passages don't answer, say so".</li>
-              <li>Prompts are code: files, version control, a version number, and an eval run on every change.</li>
+            <dt>They check</dt><dd>Whether you treat a prompt as versioned, tested code, not a sentence typed once.</dd>
+            <dt>Answer</dt><dd><p><strong>Your code builds the prompt from fixed parts and per-request parts, and the prompt is versioned and tested like code.</strong></p><ol>
+              <li>Fixed parts first: the instructions (the task, the rules, what to do when unsure) and a few examples.</li>
+              <li>Then the parts that change with each request: the retrieved passages and the user's question, each clearly marked, for example with tags.</li>
+              <li>Say exactly what you want back (format, length, citations), and give a way out: "If the passages don't answer it, say so."</li>
+              <li>Keep prompts in files under version control, and run your tests on every change.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"A prompt change fixed one case and broke another. How would you have known?" Only an eval shows it.</dd>
-            <dt class="avoid">Avoid</dt><dd>Editing a prompt in place on a server.</dd>
+            <dt>Follow-up</dt><dd>"A prompt change fixed one case and broke another. How would you know?" Only by running the same test set before and after the change.</dd>
+            <dt class="avoid">Avoid</dt><dd>Editing a prompt directly on a production server, where nobody reviews or tests it.</dd>
             <dt>Learn it</dt><dd><a href="02-prompts.html">Chapter 2</a></dd>
           </dl></div></details>
 
         <details class="qa model"><summary><span class="qa-n">Q4</span><strong>How do you choose a model for a task?</strong><em>Ch. 3</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you decide with your own data and three dials, not with a leaderboard.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Hard limits first: may the data leave your network, licence, where it may run. That decides hosted API or self-hosted.</li>
-              <li>Shortlist two or three, starting small and cheap; public benchmarks only build the shortlist.</li>
-              <li>Run your own evals on quality, cost and latency; you can pick two and a half of the three.</li>
-              <li>If it is not good enough, fix the prompt and the context first; move up a model size last. Keep the model behind one function so it is a one-line change.</li>
+            <dt>They check</dt><dd>Whether you choose by testing on your own task, not by a public leaderboard.</dd>
+            <dt>Answer</dt><dd><p><strong>Start from your constraints, test two or three models on your own cases, and pick the cheapest one that is good enough.</strong></p><ol>
+              <li>Check the hard rules first: may your data go to an outside provider, and does the licence allow your use? This decides between a hosted API and running a model yourself.</li>
+              <li>Pick two or three candidates. Public benchmarks help you decide what to try, not what to use.</li>
+              <li>Run each candidate on your own test cases and compare quality, cost per request and response time. Usually no model is best at all three.</li>
+              <li>If none is good enough, improve the prompt and the context before paying for a bigger model.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Where does the time go in a call?" Time to the first token plus tokens out divided by speed.</dd>
-            <dt class="avoid">Avoid</dt><dd>"I'd use the top model on the leaderboard." It does not know your task, and it is often ten times the price.</dd>
+            <dt>Follow-up</dt><dd>"How do you keep a later switch easy?" Call the model through one function, so the change is in one place. Then rerun your tests: a new model never behaves exactly like the old one.</dd>
+            <dt class="avoid">Avoid</dt><dd>"I'd use the top model on the leaderboard." It was never tested on your task, and it is often many times the price.</dd>
             <dt>Learn it</dt><dd><a href="03-choosing-a-model.html">Chapter 3</a></dd>
           </dl></div></details>
       </div>
@@ -104,68 +104,70 @@
       <div class="qa-list">
         <details class="qa retrieval"><summary><span class="qa-n">Q5</span><strong>What is RAG, and when would you not use it?</strong><em>Ch. 4</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you know the two pipelines and that retrieval, not the model, is where RAG usually fails.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Retrieval-augmented generation: find the passages that answer the question, put them in the prompt, and let the model write an answer that cites them.</li>
-              <li>Two pipelines: indexing (split, embed, store) when documents change; answering (retrieve, augment, generate) on every question.</li>
-              <li>Use it when the facts are in your documents and change. Skip it when everything fits comfortably in the prompt, when the answer is a number from a database (a query or a tool), or when the task needs no outside facts.</li>
+            <dt>They check</dt><dd>Whether you know how RAG works, and that most RAG failures come from retrieval, not from the model.</dd>
+            <dt>Answer</dt><dd><p><strong>RAG (retrieval-augmented generation) finds the passages that answer a question and puts them in the prompt, so the model answers from your documents.</strong></p><ol>
+              <li>It has two parts. Indexing splits and stores the documents ahead of time; answering retrieves passages, adds them to the prompt and calls the model, for each question.</li>
+              <li>Use it when the answers are in your own documents and those documents change.</li>
+              <li>Skip it when all the content fits in the prompt anyway, when the answer comes from a database (use a query), or when the task needs no outside facts, like rewriting a text.</li>
+              <li>Classic RAG has two well-known variants: GraphRAG also looks up connected facts in a graph, and agentic RAG lets the model decide when and what to search. Start with classic RAG.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"An answer is wrong. Where do you look first?" Print the retrieved chunks. If the answer is not in them, no prompt will save it.</dd>
-            <dt class="avoid">Avoid</dt><dd>Blaming the model before checking retrieval.</dd>
+            <dt>Follow-up</dt><dd>"An answer is wrong. Where do you look first?" At the passages that were retrieved. If the answer is not in them, no prompt change will fix it.</dd>
+            <dt class="avoid">Avoid</dt><dd>Blaming the model before checking what retrieval found.</dd>
             <dt>Learn it</dt><dd><a href="04-rag.html">Chapter 4</a></dd>
           </dl></div></details>
 
         <details class="qa retrieval"><summary><span class="qa-n">Q6</span><strong>What is an embedding, and what does a similarity score tell you?</strong><em>Ch. 5</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you can explain search by meaning, and that you do not trust a score threshold blindly.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>An embedding is a list of numbers that represents a text, so that similar meanings get nearby numbers; "time off for a new baby" lands near "parental leave" with no shared word.</li>
-              <li>Cosine similarity compares two embeddings: 1 means the same direction.</li>
-              <li>Read the order, not the number: in this book unrelated chunks scored up to 0.59, tying with the right one. A score means different things for different models.</li>
+            <dt>They check</dt><dd>Whether you can explain search by meaning, and know not to trust a similarity score blindly.</dd>
+            <dt>Answer</dt><dd><p><strong>An embedding turns a text into a list of numbers, so that texts with similar meanings get similar numbers.</strong></p><ol>
+              <li>That is why "time off for a new baby" finds "parental leave" without sharing a word.</li>
+              <li>Cosine similarity compares two embeddings: the closer to 1, the more similar the meaning.</li>
+              <li>Trust the ranking more than the score. In this book, unrelated chunks scored up to 0.59, as high as a correct one, and each embedding model has its own scale.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Where do embeddings fail?" Exact codes and names: FIN-140 and FIN-401 look like twins.</dd>
-            <dt class="avoid">Avoid</dt><dd>A fixed cut-off like 0.7 without measuring it on your own data.</dd>
+            <dt>Follow-up</dt><dd>"Where do embeddings fail?" On exact codes and names: to an embedding, FIN-140 and FIN-401 look almost the same.</dd>
+            <dt class="avoid">Avoid</dt><dd>A fixed cut-off such as "only results above 0.7" without testing it on your own data.</dd>
             <dt>Learn it</dt><dd><a href="05-embeddings.html">Chapter 5</a></dd>
           </dl></div></details>
 
         <details class="qa retrieval"><summary><span class="qa-n">Q7</span><strong>Vector search or keyword search? Why do teams use both?</strong><em>Ch. 7, 8</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you know each search's blind spot, and that you add stages because an eval asked for them.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Keyword search (BM25 over an inverted index) wins on exact terms: codes, names, rare words. Vector search wins on paraphrases.</li>
-              <li>Hybrid runs both and merges the lists, usually with reciprocal rank fusion, which needs only ranks, not comparable scores.</li>
-              <li>A reranker then reads the question and each candidate together and orders them: retrieve wide, rerank narrow.</li>
-              <li>On this book's twelve questions: keyword 7, vector 11, fused 8, fused and reranked 12.</li>
+            <dt>They check</dt><dd>Whether you know what each kind of search misses, and add steps only when a test shows they help.</dd>
+            <dt>Answer</dt><dd><p><strong>Keyword search finds exact words, vector search finds similar meanings, and teams often run both because each one misses what the other finds.</strong></p><ol>
+              <li>Keyword search (usually BM25) is best for exact terms: codes, names, rare words.</li>
+              <li>Vector search is best when the question uses different words from the document.</li>
+              <li>Hybrid search runs both and merges the two result lists, often with reciprocal rank fusion, which uses only each result's position in its list.</li>
+              <li>A reranker can then read the question together with each result and reorder them. In this book, out of 12 questions: keyword 7, vector 11, both merged 8, merged and reranked 12.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Fusion scored lower than vector alone. Why keep it?" It puts the right chunk among the candidates; the reranker then picks it.</dd>
-            <dt class="avoid">Avoid</dt><dd>Adding hybrid and reranking with no eval. Every stage is more code, latency and tuning.</dd>
+            <dt>Follow-up</dt><dd>"Merging scored lower than vector search alone. Why keep it?" It brought the right chunk into the candidates, and the reranker then put it first.</dd>
+            <dt class="avoid">Avoid</dt><dd>Adding hybrid search and a reranker without a test that shows they help. Each one adds code, time and tuning.</dd>
             <dt>Learn it</dt><dd><a href="07-keyword-search.html">Chapter 7</a>, <a href="08-hybrid-search.html">chapter 8</a></dd>
           </dl></div></details>
 
         <details class="qa retrieval"><summary><span class="qa-n">Q8</span><strong>How do you chunk documents?</strong><em>Ch. 9</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you see the trade-off and tune it with a measurement.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Smaller chunks search sharper but may lose the surrounding sentences; larger ones carry context but blur several topics into one vector, and fewer fit in the prompt.</li>
-              <li>Split by the document's own structure where it has one (headings, sections), and store labels next to the text: source, title, date.</li>
-              <li>A few hundred tokens is a common start; change it and rerun the scoreboard. Re-index when documents change.</li>
+            <dt>They check</dt><dd>Whether you understand the size trade-off and choose the size by measuring.</dd>
+            <dt>Answer</dt><dd><p><strong>Split documents into pieces small enough to match a question precisely and big enough to make sense on their own, then test the size on your own questions.</strong></p><ol>
+              <li>Small chunks match precisely but can lose the sentences around them. Large chunks keep context but mix several topics, and fewer fit in the prompt.</li>
+              <li>Split along the document's own structure, such as headings and sections, and store labels with each chunk: source, title, date.</li>
+              <li>A few hundred tokens per chunk, with a small overlap between neighbours, is a common start. Change it and rerun your search test.</li>
+              <li>Re-index whenever the documents change.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"How many chunks is a 200-page handbook?" About 133,000 tokens: 400-token chunks with a 50-token overlap make about 381 chunks, and three of them, 1,200 tokens, go into each prompt.</dd>
-            <dt class="avoid">Avoid</dt><dd>"There is a best chunk size." It depends on your documents and questions.</dd>
+            <dt>Follow-up</dt><dd>"How many chunks is a 200-page handbook?" About 133,000 tokens; at 400 tokens per chunk with 50 tokens of overlap, about 380 chunks.</dd>
+            <dt class="avoid">Avoid</dt><dd>"There is one best chunk size." It depends on your documents and your questions.</dd>
             <dt>Learn it</dt><dd><a href="09-chunking.html">Chapter 9</a></dd>
           </dl></div></details>
 
         <details class="qa graphdb"><summary><span class="qa-n">Q9</span><strong>When would you add a graph database or GraphRAG?</strong><em>Ch. 10, 11</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you can tell a question about connections from a question about text.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>When the answer depends on who or what is connected to what, several hops away: "who approves my expenses?" needs the org chart, not a passage.</li>
-              <li>A graph stores nodes and relationships, and following a connection is cheap; Cypher lets you draw the pattern you want.</li>
-              <li>GraphRAG means several things; the simplest is a fixed graph lookup whose result goes into the prompt as one more passage.</li>
-              <li>Skip it when the answers are in the text, or one SQL join would do.</li>
+            <dt>They check</dt><dd>Whether you can tell a question about connections from a question about text.</dd>
+            <dt>Answer</dt><dd><p><strong>When the answer depends on how people or things are connected, not on what a document says.</strong></p><ol>
+              <li>Example: "Who approves my expenses?" needs the org chart (who reports to whom), not a handbook passage.</li>
+              <li>A graph database stores things and the relationships between them, so following a chain of connections is fast and exact.</li>
+              <li>GraphRAG covers several designs. The simplest: your code runs a fixed graph query and adds the result to the prompt as one more passage.</li>
+              <li>Text chunks keep the wording; a graph keeps the connections. Systems with a graph usually keep the chunks too.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Could SQL do it?" Yes, with a recursive query; a graph pays off when the walks get deep or varied.</dd>
-            <dt class="avoid">Avoid</dt><dd>Building a knowledge graph from all documents before you have a question that needs it.</dd>
+            <dt>Follow-up</dt><dd>"Couldn't SQL do this?" Yes, with a recursive query. A graph database pays off when the chains get long or the questions vary a lot.</dd>
+            <dt class="avoid">Avoid</dt><dd>Building a knowledge graph from all your documents before you have questions that need it.</dd>
             <dt>Learn it</dt><dd><a href="10-graph-databases.html">Chapter 10</a>, <a href="11-graphrag.html">chapter 11</a></dd>
           </dl></div></details>
       </div>
@@ -174,54 +176,68 @@
       <div class="qa-list">
         <details class="qa flow"><summary><span class="qa-n">Q10</span><strong>How does tool calling work, and how do you make tools safe?</strong><em>Ch. 12</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That the model only asks, your code acts, and tool input is untrusted.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>You give the model a function's name, description and argument schema; it replies with a name and arguments; your code runs the function and sends the result back.</li>
-              <li>Few tools, few simple arguments; say when to use each and what the arguments look like.</li>
-              <li>Return readable errors ("No employee called 'Maria'") so the model can correct itself.</li>
-              <li>Validate arguments and check permissions inside the function: they come from a model reading user text.</li>
+            <dt>They check</dt><dd>Whether you know that the model only asks for a tool, your code runs it, and the arguments cannot be trusted.</dd>
+            <dt>Answer</dt><dd><p><strong>You describe your functions to the model; it replies with the function it wants and the arguments; your code runs it and sends back the result.</strong></p><ol>
+              <li>Each tool has a name, a description of when to use it, and a schema for its arguments.</li>
+              <li>Keep the tools few and simple, with clear descriptions.</li>
+              <li>Return readable errors, like "No employee called 'Maria'", so the model can try again correctly.</li>
+              <li>Check permissions and validate the arguments inside your function: they come from a model that read user text.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"When is a tool the wrong choice?" When you always need the lookup: call it in code.</dd>
-            <dt class="avoid">Avoid</dt><dd>Letting the model's arguments reach a database without checks.</dd>
+            <dt>Follow-up</dt><dd>"When is a tool the wrong choice?" When you need that lookup every time. Then call it in your code.</dd>
+            <dt class="avoid">Avoid</dt><dd>Passing the model's arguments straight into a database query.</dd>
             <dt>Learn it</dt><dd><a href="12-tool-calling.html">Chapter 12</a></dd>
           </dl></div></details>
 
         <details class="qa flow"><summary><span class="qa-n">Q11</span><strong>Workflow or agent: how do you decide?</strong><em>Ch. 13</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>The most important design choice in an AI system, and whether you default to the simpler one.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>In a workflow your code decides the steps; in an agent the model decides, in a loop.</li>
-              <li>Use a workflow when you can draw the steps, when cost and behaviour must be predictable, and when some rules must not be skipped. Most business tasks qualify.</li>
-              <li>Reach for an agent when the steps cannot be known in advance and a wrong step is cheap to notice and undo.</li>
-              <li>An agent always needs a ceiling: a maximum number of steps, a time limit, a spending limit; write actions behind a confirmation.</li>
+            <dt>They check</dt><dd>Whether you choose the simpler design unless you have a reason not to.</dd>
+            <dt>Answer</dt><dd><p><strong>In a workflow your code decides the steps; in an agent the model decides them, in a loop. Start with a workflow.</strong></p><ol>
+              <li>Use a workflow when you can draw the steps in advance, and when cost, behaviour and rules must be predictable. Most business tasks fit.</li>
+              <li>Use an agent when the steps cannot be known in advance, and a wrong step is cheap to notice and undo.</li>
+              <li>An agent always needs limits: a maximum number of steps, a time limit, a cost limit, and a person approving any action that changes something.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"How do you test a router?" As a classifier, with its own labelled questions: in this book a bare prompt sorted 5 or 6 of 8 right, and defining each kind with three examples made it 7 of 8.</dd>
+            <dt>Follow-up</dt><dd>"How do you test the step that sorts questions into paths?" Like any classifier: labelled questions and a score. In this book, three examples per category raised it from 5 or 6 of 8 to 7 of 8.</dd>
             <dt class="avoid">Avoid</dt><dd>"Agents are the future, so I'd build an agent."</dd>
             <dt>Learn it</dt><dd><a href="13-workflows-and-agents.html">Chapter 13</a></dd>
           </dl></div></details>
 
-        <details class="qa flow"><summary><span class="qa-n">Q12</span><strong>Why use LangGraph or LangChain instead of plain code?</strong><em>Ch. 14, 15</em></summary>
+        <details class="qa flow"><summary><span class="qa-n">Q12</span><strong>What is the difference between an LLM, RAG, an AI agent and agentic AI?</strong><em>Ch. 1, 4, 13</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you can name what a framework buys and what it costs.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>LangChain gives one interface per kind of part, so switching providers or vector stores is a small change; take the interfaces, be careful with deep abstractions.</li>
-              <li>LangGraph models a flow as state, nodes and edges. It earns its place when the flow has to wait or retry: a checkpointer saves the state after every step, so a run can pause for a person and resume, and loops are just edges.</li>
-              <li>For a straight path, a plain function is easier to read and debug.</li>
+            <dt>They check</dt><dd>Whether you can explain the common terms simply, as steps that each add one thing.</dd>
+            <dt>Answer</dt><dd><p><strong>Each adds one thing: an LLM writes text, RAG gives it your documents, an agent lets it choose its own steps, and agentic AI is the name for systems built that way.</strong></p><ol>
+              <li>An LLM takes text and writes text, from what it learned in training. It knows nothing about your company.</li>
+              <li>RAG: your code first finds relevant passages in your documents and adds them to the prompt. The steps are the same for every question.</li>
+              <li>An AI agent: the model decides the next step itself, such as which tool to call, in a loop, until it can answer. Your code runs the tools and sets the limits.</li>
+              <li>Agentic AI is not a separate technology. It names systems in which the model decides some of the steps: one agent, agentic RAG, or several agents working together.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"What does a node return?" Only the keys it changed; the graph merges them into the state.</dd>
-            <dt class="avoid">Avoid</dt><dd>Starting with a framework before you know your flow.</dd>
+            <dt>Follow-up</dt><dd>"What is agentic RAG?" RAG in which the model decides whether to search, what to search for, and whether to search again. It handles harder questions, but takes more calls and more time, and is harder to test.</dd>
+            <dt class="avoid">Avoid</dt><dd>"Agentic AI is a new kind of model." It uses the same models, given tools and a loop.</dd>
+            <dt>Learn it</dt><dd><a href="13-workflows-and-agents.html">Chapter 13</a>, <a href="04-rag.html">chapter 4</a></dd>
+          </dl></div></details>
+
+        <details class="qa flow"><summary><span class="qa-n">Q13</span><strong>Why use LangGraph or LangChain instead of plain code?</strong><em>Ch. 14, 15</em></summary>
+          <div class="qa-body"><dl>
+            <dt>They check</dt><dd>Whether you can say what a framework gives you and what it costs.</dd>
+            <dt>Answer</dt><dd><p><strong>Use them where they save real work; for a simple, straight flow, plain code is easier to read and debug.</strong></p><ol>
+              <li>LangChain gives one common interface for models, vector stores and tools, so swapping a provider is a small change.</li>
+              <li>LangGraph describes a flow as steps that share a state. It helps when a flow loops, retries or waits for a person, because it can save the state after each step and resume later.</li>
+              <li>The cost is one more layer to learn and debug. Use the parts you need, not all of it.</li>
+            </ol></dd>
+            <dt>Follow-up</dt><dd>"What does a LangGraph step return?" Only the parts of the state it changed; the graph merges them in.</dd>
+            <dt class="avoid">Avoid</dt><dd>Starting with a framework before you know what your flow needs.</dd>
             <dt>Learn it</dt><dd><a href="14-langchain.html">Chapter 14</a>, <a href="15-langgraph.html">chapter 15</a></dd>
           </dl></div></details>
 
-        <details class="qa flow"><summary><span class="qa-n">Q13</span><strong>How does conversation memory work, and what is MCP?</strong><em>Ch. 16</em></summary>
+        <details class="qa flow"><summary><span class="qa-n">Q14</span><strong>How does conversation memory work, and what is MCP?</strong><em>Ch. 16</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That memory is state you send again, and MCP is a plug, not intelligence.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>The model forgets between calls; memory is your code storing the conversation under an ID and sending the relevant part again.</li>
-              <li>History grows, and the window and the bill grow with it, so keep the last turns or a summary.</li>
-              <li>MCP, the Model Context Protocol, is an open standard from late 2024: a server offers tools, data and prompts; a client in your app discovers and calls them. It does for AI tools what the Language Server Protocol did for editors.</li>
+            <dt>They check</dt><dd>Whether you know that memory is data your code stores and sends again, and that MCP is a standard connection, not intelligence.</dd>
+            <dt>Answer</dt><dd><p><strong>The model remembers nothing, so memory is your code storing the conversation and sending it back. MCP is a standard way to connect tools and data to AI apps.</strong></p><ol>
+              <li>Your code saves each conversation under an ID and sends the earlier turns with every new request.</li>
+              <li>Long histories cost more tokens and can overflow the context window, so keep the last few turns or a summary.</li>
+              <li>MCP, the Model Context Protocol, is an open standard from late 2024. A server offers tools, data and prompts; an AI app connects to it as a client.</li>
+              <li>Think of it as a USB port for AI tools: build a tool once, and any app that supports MCP can use it.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Does MCP make tools safe?" No: the same rules apply inside each tool.</dd>
+            <dt>Follow-up</dt><dd>"Does MCP make tools safe?" No. Every tool still needs its own permission checks.</dd>
             <dt class="avoid">Avoid</dt><dd>"The model remembers the user."</dd>
             <dt>Learn it</dt><dd><a href="16-memory-and-mcp.html">Chapter 16</a></dd>
           </dl></div></details>
@@ -229,83 +245,83 @@
 
       <h3>Keeping it reliable</h3>
       <div class="qa-list">
-        <details class="qa reliability"><summary><span class="qa-n">Q14</span><strong>How do you evaluate an LLM application?</strong><em>Ch. 17</em></summary>
+        <details class="qa reliability"><summary><span class="qa-n">Q15</span><strong>How do you evaluate an LLM application?</strong><em>Ch. 17</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>The skill that separates AI engineering from prompt tinkering.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>A fixed set of cases with what a good output looks like, run on every change, giving one score: a test suite whose result moves.</li>
-              <li>Test each part, then the whole: did retrieval find the chunk, did the router pick the branch, is the final answer right.</li>
-              <li>Three graders: code checks (free, exact, narrow), a model as judge (understands meaning, costs a call, can be wrong), a person (the ground truth, slow).</li>
-              <li>Cases come from real questions, past failures and questions the documents cannot answer.</li>
+            <dt>They check</dt><dd>Whether you test with a fixed set of cases and a score, not by trying things by hand.</dd>
+            <dt>Answer</dt><dd><p><strong>Build a fixed set of test cases with known good answers, run it on every change, and track the score.</strong></p><ol>
+              <li>Collect cases from real questions, past failures, and questions your documents cannot answer.</li>
+              <li>Test the parts as well as the whole: did search find the right passage, did the router pick the right path, is the final answer right?</li>
+              <li>Use three kinds of grader: code checks (free and exact, but narrow), a model as judge (understands meaning, but can be wrong), and people (most reliable, but slow).</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"How many cases?" Start with ten real inputs and the outputs you would accept, before the first prompt change; add every failure you find.</dd>
+            <dt>Follow-up</dt><dd>"How many cases do you start with?" About ten real ones, before your first prompt change. Add every failure you find.</dd>
             <dt class="avoid">Avoid</dt><dd>"I tried it and it worked."</dd>
             <dt>Learn it</dt><dd><a href="17-evals.html">Chapter 17</a></dd>
           </dl></div></details>
 
-        <details class="qa reliability"><summary><span class="qa-n">Q15</span><strong>Can you trust an LLM as a judge?</strong><em>Ch. 17</em></summary>
+        <details class="qa reliability"><summary><span class="qa-n">Q16</span><strong>Can you trust an LLM as a judge?</strong><em>Ch. 17</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you test the judge before you trust it.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>A judge is a prompt, so it gets its own cases: answers you know are wrong, planted to see if it catches them.</li>
-              <li>One criterion per judge, a yes-or-no verdict instead of a 1-to-10 score, and the reason written before the verdict.</li>
-              <li>Use code checks for what code can check; use the judge for meaning, like "is every claim supported by the passages?"</li>
+            <dt>They check</dt><dd>Whether you test a model judge before you trust it.</dd>
+            <dt>Answer</dt><dd><p><strong>Only after testing it: a judge is a prompt, so it needs its own test cases.</strong></p><ol>
+              <li>Give it answers you know are wrong and check that it catches them.</li>
+              <li>Ask one question per judge with a yes-or-no verdict, and ask for the reason before the verdict. A 1-to-10 score is hard to keep consistent.</li>
+              <li>Use code for what code can check, such as "does it cite a document?", and the judge for meaning, such as "is every claim supported by the passages?"</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Your two graders disagree. Which do you believe?" Neither by default: in this book both scored 13 of 14 but failed different cases. Read the cases where they differ.</dd>
-            <dt class="avoid">Avoid</dt><dd>A single "rate this answer 1 to 10" judge.</dd>
+            <dt>Follow-up</dt><dd>"Your code checks and your judge disagree. Which is right?" Neither by default: read those cases yourself. In this book both scored 13 of 14, but failed different answers.</dd>
+            <dt class="avoid">Avoid</dt><dd>A single "rate this answer from 1 to 10" judge.</dd>
             <dt>Learn it</dt><dd><a href="17-evals.html">Chapter 17</a></dd>
           </dl></div></details>
 
-        <details class="qa reliability"><summary><span class="qa-n">Q16</span><strong>How do you defend against prompt injection?</strong><em>Ch. 18</em></summary>
+        <details class="qa reliability"><summary><span class="qa-n">Q17</span><strong>How do you defend against prompt injection?</strong><em>Ch. 18</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you know a prompt cannot be the security boundary.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>The root cause: instructions and data arrive in the same channel, so text in a document or a message can act as an instruction.</li>
-              <li>Layers, strongest first: least privilege for tools; a person confirms write actions; control what gets indexed; an output guard in code; an input guard.</li>
-              <li>The first layers limit the damage even when an attack gets through; the guards catch what slipped past.</li>
+            <dt>They check</dt><dd>Whether you know that a prompt cannot be your security boundary.</dd>
+            <dt>Answer</dt><dd><p><strong>You cannot fully prevent it, so you limit what a successful attack can do, in layers.</strong></p><ol>
+              <li>The cause: instructions and data reach the model in the same text, so a document or a message can contain instructions the model follows.</li>
+              <li>The strongest layers: give tools only the permissions they need, and have a person confirm any action that changes something.</li>
+              <li>Control what gets into your index, and check outputs in code, for example that every link or source is allowed.</li>
+              <li>Filters on the input help, but they will miss some attacks.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"What is indirect injection?" Instructions planted in content the system retrieves, such as a wiki page anyone can edit.</dd>
+            <dt>Follow-up</dt><dd>"What is indirect prompt injection?" Instructions hidden in content the system reads, such as a wiki page anyone can edit.</dd>
             <dt class="avoid">Avoid</dt><dd>"I tell the model to ignore malicious instructions."</dd>
             <dt>Learn it</dt><dd><a href="18-guardrails.html">Chapter 18</a></dd>
           </dl></div></details>
 
-        <details class="qa reliability"><summary><span class="qa-n">Q17</span><strong>How do you reduce hallucinations?</strong><em>Ch. 2, 4, 17, 18</em></summary>
+        <details class="qa reliability"><summary><span class="qa-n">Q18</span><strong>How do you reduce hallucinations?</strong><em>Ch. 2, 4, 17, 18</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you treat it as several fixable causes, not one mysterious flaw.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Give the facts: retrieval or a tool, and check that the right chunk was retrieved.</li>
-              <li>Give a way out in the prompt: "if the passages don't answer, say so", and "use only the passages".</li>
-              <li>Check after: code verifies the cited source was among the passages; a judge checks every claim is supported.</li>
-              <li>Measure it with cases the documents cannot answer, where the right output is "I don't know".</li>
+            <dt>They check</dt><dd>Whether you treat hallucination as several fixable causes, not one mysterious flaw.</dd>
+            <dt>Answer</dt><dd><p><strong>Give the model the facts, let it say "I don't know", check the answer, and measure how often it still happens.</strong></p><ol>
+              <li>Give the facts through retrieval or a tool, and check that the right passage was actually retrieved.</li>
+              <li>In the prompt: "Answer only from the passages. If they don't answer it, say so."</li>
+              <li>After the answer: code checks that each cited source was among the passages, and a judge can check that each claim is supported.</li>
+              <li>Test with questions your documents cannot answer, where the right reply is "I don't know".</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Will a bigger model fix it?" Not when the fact was never in the prompt.</dd>
-            <dt class="avoid">Avoid</dt><dd>"Set temperature to 0." It makes the guess repeatable, not true.</dd>
+            <dt>Follow-up</dt><dd>"Will a bigger model fix it?" Not if the fact was never in the prompt.</dd>
+            <dt class="avoid">Avoid</dt><dd>"Set the temperature to 0." It makes a guess repeatable, not true.</dd>
             <dt>Learn it</dt><dd><a href="02-prompts.html">Chapter 2</a>, <a href="04-rag.html">4</a>, <a href="17-evals.html">17</a>, <a href="18-guardrails.html">18</a></dd>
           </dl></div></details>
 
-        <details class="qa reliability"><summary><span class="qa-n">Q18</span><strong>What do you monitor in production, and how do you cut cost and latency?</strong><em>Ch. 19</em></summary>
+        <details class="qa reliability"><summary><span class="qa-n">Q19</span><strong>What do you monitor in production, and how do you cut cost and latency?</strong><em>Ch. 19</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you measure before you optimise, and know where the money goes.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Log every model call: tokens in and out (thinking tokens are billed as output), duration and time to first token, model and exact version, prompt version, errors and retries, and a request ID that joins the steps into one trace.</li>
-              <li>In this book, about 95% of the time was the model call; retrieval was about 50 ms. So speed up the model part: fewer calls, shorter outputs, streaming, a smaller model where evals allow.</li>
-              <li>Three caches: exact (same question; clear it on re-index), semantic (similar question; can answer the wrong one), and the provider's prompt caching (a repeated prefix; no correctness risk).</li>
+            <dt>They check</dt><dd>Whether you measure before you optimise, and know where the time and money go.</dd>
+            <dt>Answer</dt><dd><p><strong>Log every model call, find where the time and money go, and fix the biggest part first.</strong></p><ol>
+              <li>For each call, log the tokens in and out, the time to the first token and the total time, the exact model and prompt version, any errors, and a request ID that links all the steps of one request.</li>
+              <li>In this book, about 95% of the time was the model call and retrieval took about 50 ms. So speed up the model part: fewer calls, shorter answers, streaming, or a smaller model if your tests allow it.</li>
+              <li>Caching helps with repeated work. An exact-match cache is safe; a cache that matches similar questions can return the wrong answer; the provider's prompt caching makes a repeated prompt start cheaper and faster.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Is logging full prompts a problem?" They are user data: decide who can read them and for how long.</dd>
-            <dt class="avoid">Avoid</dt><dd>Optimising retrieval before measuring where the time goes.</dd>
+            <dt>Follow-up</dt><dd>"Is it a problem to log full prompts?" They contain user data, so decide who may read them and how long you keep them.</dd>
+            <dt class="avoid">Avoid</dt><dd>Speeding up search before measuring where the time goes.</dd>
             <dt>Learn it</dt><dd><a href="19-monitoring.html">Chapter 19</a></dd>
           </dl></div></details>
 
-        <details class="qa model"><summary><span class="qa-n">Q19</span><strong>When would you finetune a model?</strong><em>Ch. 20</em></summary>
+        <details class="qa model"><summary><span class="qa-n">Q20</span><strong>When would you finetune a model?</strong><em>Ch. 20</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That finetuning is the last thing to try, and you know form from facts.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>First ask: missing facts, or wrong behaviour? Missing or changing facts go to retrieval or a tool: an index updates in minutes.</li>
-              <li>Wrong behaviour goes to a better prompt, examples and smaller steps, measured by evals.</li>
-              <li>Finetune when a strict format or style will not hold, a narrow high-volume task could run on a much smaller model, or the prompt has grown huge with examples; with hundreds of good examples, a stable task and an eval.</li>
-              <li>LoRA trains a small add-on instead of all the weights, which makes it much cheaper.</li>
+            <dt>They check</dt><dd>Whether you see finetuning as a late step that changes behaviour, not knowledge.</dd>
+            <dt>Answer</dt><dd><p><strong>Finetune to change how a model behaves, not to teach it facts, and only after better prompts have failed.</strong></p><ol>
+              <li>Missing or changing facts: use retrieval or a tool. An index updates in minutes; a finetuned model does not.</li>
+              <li>Wrong format or style: first try a clearer prompt, examples and smaller steps, measured by your tests.</li>
+              <li>Finetune when a format or style still will not hold, or when you want a small, cheap model to do one narrow, high-volume task. You need hundreds of good examples and a test set.</li>
+              <li>LoRA trains a small add-on instead of the whole model, which makes finetuning much cheaper.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"What does it cost after training?" A better base model will come; your finetune does not move to it.</dd>
+            <dt>Follow-up</dt><dd>"What does it cost after training?" When a better base model comes out, your finetune does not move to it; you train again.</dd>
             <dt class="avoid">Avoid</dt><dd>"We'll finetune it on our documents so it knows them."</dd>
             <dt>Learn it</dt><dd><a href="20-finetuning.html">Chapter 20</a></dd>
           </dl></div></details>
@@ -313,31 +329,30 @@
 
       <h3>Designing the system</h3>
       <div class="qa-list">
-        <details class="qa flow"><summary><span class="qa-n">Q20</span><strong>Walk me through how you would build a question-answering assistant over company documents.</strong><em>Ch. 21, 22, 24</em></summary>
+        <details class="qa flow"><summary><span class="qa-n">Q21</span><strong>Walk me through how you would build a question-answering assistant over company documents.</strong><em>Ch. 21, 22, 24</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you start small, measure, and add parts in order, not draw the finished diagram first.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Start from the problem: who asks what, and should this be an AI feature at all; facts that live in systems stay in code. Do the budget sum: time and cost per question, at your volume.</li>
-              <li>Ten cases first: real questions and the answers you would accept. Then one call, a prompt, a model and a score.</li>
-              <li>Add the facts (retrieval, or a lookup) and score again; then fix the worst failure, one change at a time, keeping or undoing each.</li>
-              <li>Add checks and a log of tokens, time and errors; then three real users, whose questions become new cases.</li>
-              <li>Parts are added only when a failure asks for them: usually context first, then guardrails, then routing, caching and agent logic.</li>
+            <dt>They check</dt><dd>Whether you start small, measure, and add parts only when a test asks for them.</dd>
+            <dt>Answer</dt><dd><p><strong>Start with the problem and ten test questions, build the simplest version, measure it, and add one part at a time.</strong></p><ol>
+              <li>Understand the problem: who asks what? Some answers, such as personal records or numbers, should come from normal code and databases, not from the model.</li>
+              <li>Write about ten real questions with the answers you would accept. Build the simplest version (one prompt, one model) and score it.</li>
+              <li>Add retrieval and score again. Then fix the worst failure, one change at a time, keeping only what improves the score.</li>
+              <li>Add logging and simple checks, then give it to a few real users. Their questions become new test cases.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"What would you not build in version one?" An agent, a semantic cache, finetuning, a graph: each waits for a measured need.</dd>
-            <dt class="avoid">Avoid</dt><dd>Opening with the tools ("I'd use LangChain and Pinecone") instead of the problem.</dd>
+            <dt>Follow-up</dt><dd>"What would you leave out of version one?" An agent, a semantic cache, finetuning and a graph, until a measured problem needs them.</dd>
+            <dt class="avoid">Avoid</dt><dd>Opening with tools ("I'd use LangChain and Pinecone") instead of the problem.</dd>
             <dt>Learn it</dt><dd><a href="21-architecture.html">Chapter 21</a>, <a href="22-design-method.html">22</a>, <a href="24-build-plan.html">24</a>; system design in depth: the companion book <cite>Prototype to Production</cite></dd>
           </dl></div></details>
 
-        <details class="qa reliability"><summary><span class="qa-n">Q21</span><strong>What is evaluation-driven development?</strong><em>Ch. 17, 24</em></summary>
+        <details class="qa reliability"><summary><span class="qa-n">Q22</span><strong>What is evaluation-driven development?</strong><em>Ch. 17, 24</em></summary>
           <div class="qa-body"><dl>
-            <dt>They check</dt><dd>That you know the term, and that you work this way, not only that you can define it.</dd>
-            <dt>Answer</dt><dd><ol>
-              <li>Decide how the application will be judged before you build it: the cases, what a good output looks like, and the other criteria such as cost and latency. The name, from Huyen's <cite>AI Engineering</cite>, comes from test-driven development.</li>
-              <li>In practice: ten real inputs with the answers you would accept, and a score, before the first prompt; then every change is kept or undone by that score.</li>
-              <li>It changes what you build: <cite>AI Engineering</cite> notes that the applications most common in production are the ones with clear evaluation criteria.</li>
+            <dt>They check</dt><dd>Whether you know the term and actually work this way.</dd>
+            <dt>Answer</dt><dd><p><strong>Decide how you will measure success before you build, and let that measurement decide every change.</strong></p><ol>
+              <li>Before the first prompt: real example inputs, the answers you would accept, and limits for cost and response time.</li>
+              <li>Every change is then kept or undone by the score. The idea comes from test-driven development; the name is from Chip Huyen's <cite>AI Engineering</cite>.</li>
+              <li><cite>AI Engineering</cite> also notes that the AI applications most common in production are the ones with clear ways to evaluate them.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"What if the output is open-ended?" Code checks for what can be checked, a tested judge for meaning, and people on a sample.</dd>
-            <dt class="avoid">Avoid</dt><dd>"We add evals once the product works." By then nobody can say whether it works.</dd>
+            <dt>Follow-up</dt><dd>"What if there is no single right answer?" Code checks for what can be checked, a tested model judge for meaning, and people reviewing a sample.</dd>
+            <dt class="avoid">Avoid</dt><dd>"We'll add evals once the product works." Without them, nobody can say whether it works.</dd>
             <dt>Learn it</dt><dd><a href="17-evals.html">Chapter 17</a>, <a href="24-build-plan.html">24</a></dd>
           </dl></div></details>
       </div>
