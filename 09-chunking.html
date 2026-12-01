@@ -86,6 +86,77 @@
       <p>The index is a copy of your documents, so it goes stale like any cache. Store a hash of each document:
         when it changes, delete that document's chunks and index it again. Two events force a full rebuild:
         changing the embedding model, and changing how you split.</p>
+
+      <h3>Worked: one real PDF, stage by stage</h3>
+      <p>The handbook is tidy on purpose. To see what each stage really does, <code>app/ingest.py</code> runs the
+        pipeline on a messier document: a two-page travel and expenses policy, written as a web page and printed to
+        PDF, the way many policies end up. It has a header and a footer on every page, a table that runs across the
+        page break, and one section longer than the rest. We wrote the policy; every output below is what the script
+        prints. No model is called.</p>
+
+      <p><strong>1. Load.</strong> The PDF library (pypdf) returns one string per page. Where page 1 meets page 2:</p>
+      <div class="out-box">Stockholm 180 euros 60 euros
+London 220 euros 70 euros
+Travel and expenses policy · Version 3
+Internal · Page 2 of 2
+New York 300 euros 90 euros</div>
+      <p>The header and the footer sit in the middle of the table, and every line ends where the page layout
+        wrapped it, not where a sentence ends.</p>
+
+      <p><strong>2. Clean.</strong> A line found on every page, once its numbers are ignored, is a header or a
+        footer: 4 lines go. The wrapped lines are joined back into running text. The table survives as words in a
+        row, readable but without its columns:</p>
+      <div class="out-box">City Hotel per night Meals per day Stockholm 180 euros 60 euros London 220 euros 70 euros New York 300 euros 90 euros …</div>
+      <p>One surprise: the layout had wrapped a form code at its hyphen, <code>FIN-</code> at the end of one line
+        and <code>140. A receipt must show …</code> at the start of the next. The first version of the script took
+        that second line for a numbered heading and invented a "section 140". The heading pattern now requires a
+        short title with no full stop, and a line ending in a hyphen is joined without a space. This is why the
+        tools table below says: read the extracted text by eye.</p>
+
+      <p><strong>3. Split.</strong> By structure first: the policy has 8 numbered sections, and a section that fits
+        in 200 tokens stays one chunk. 200 is the small end of "a few hundred", chosen so that a two-page document
+        needs a cut at all.</p>
+      <table>
+        <tr><th>Section</th><th>Tokens</th><th>Chunks</th></tr>
+        <tr><td>1. Purpose and scope</td><td>64</td><td>1</td></tr>
+        <tr><td>2. Before you travel</td><td>115</td><td>1</td></tr>
+        <tr><td><strong>3. Air travel</strong></td><td><strong>272</strong></td><td><strong>2</strong>, cut between sentences</td></tr>
+        <tr><td>4. Hotels and meals</td><td>134</td><td>1</td></tr>
+        <tr><td>5 to 8</td><td>47 to 126</td><td>1 each</td></tr>
+      </table>
+      <p>Section 3 is cut at the last sentence that still fits, the recursive strategy's next level. Where the cut
+        lands is decided by the count, not by the meaning:</p>
+      <table>
+        <tr><th>Overlap</th><th>Chunk 3 ends</th><th>Chunk 4 starts</th></tr>
+        <tr><td>None</td><td>"… Business class is allowed on flights longer than 8 hours, with a director's approval before the booking is made."</td><td>"The same applies to overnight flights of any length. …"</td></tr>
+        <tr><td>One sentence</td><td>the same</td><td>"Business class is allowed on flights longer than 8 hours, with a director's approval before the booking is made. The same applies to overnight flights of any length. …"</td></tr>
+      </table>
+      <p>Without overlap the cut falls between a rule and its exception: chunk 4 begins with "the same applies",
+        and nothing in it says what "the same" is. With one sentence of overlap, chunk 4 repeats the rule and makes
+        sense on its own. Either way the document becomes 9 chunks.</p>
+
+      <p><strong>4. Label.</strong> Each chunk is stored with its document, version, section and page, and the
+        document and section are also written at the front of its text:</p>
+      <div class="out-box">{'id': 4, 'doc': 'Travel and expenses policy', 'version': 3, 'section': '3. Air travel', 'page': 1,
+ 'text': 'Travel and expenses policy, 3. Air travel: Business class is allowed on flights …'}</div>
+
+      <p><strong>5. Embed and index.</strong> Each chunk's text, label included, becomes one vector of 384 numbers
+        (chunk 4 starts 0.004, −0.002, −0.001, −0.022, …) and one Qdrant point: the ID, the vector, and the labels
+        as payload. The docs assistant also puts the same texts into its keyword index (chapter 7); this script stops
+        at vectors.</p>
+
+      <p><strong>Then a question arrives:</strong> "Can I book business class on an overnight flight?" The top
+        three, with each way of cutting:</p>
+      <table>
+        <tr><th>Rank</th><th>No overlap</th><th>One sentence of overlap</th></tr>
+        <tr><td>1</td><td>chunk 3 · 0.75 · business class over 8 hours; no word about overnight</td><td>chunk 4 · 0.78 · the rule and the overnight exception together</td></tr>
+        <tr><td>2</td><td>chunk 4 · 0.73 · "The same applies to overnight flights …"</td><td>chunk 3 · 0.75</td></tr>
+        <tr><td>3</td><td>chunk 2 · 0.68 · approval and booking</td><td>chunk 2 · 0.68</td></tr>
+      </table>
+      <p>Without overlap the best match is the half that lacks the answer, and the half that has it talks about
+        "the same" with no subject. Both reach the prompt, and the model has to guess that they were neighbours.
+        With overlap, the first chunk answers the question alone. The document, the question and the embedding model
+        did not change; only the cut did.</p>
     </section>
 
     <section data-s="when">
@@ -151,7 +222,9 @@
         often where the next points come from.</p>
       <div class="callout try">
         <p><strong>Try it.</strong> Put two rules in one paragraph of <code>handbook.md</code> and ask about the
-          second one. Then split them again. Watch the similarity score of that chunk in <code>--explain</code>.</p>
+          second one. Then split them again. Watch the similarity score of that chunk in <code>--explain</code>.
+          Then run <code>app/ingest.py</code>, change <code>MAX_TOKENS</code> to 300, and see that section 3 is no
+          longer cut: 8 chunks, one per section.</p>
       </div>
     </section>
 

@@ -125,6 +125,18 @@ if days_requested > left:
       </table>
       <p>The first five are workflows. Real systems mix them: a workflow whose one hard step is a small agent is
         a common and sensible design.</p>
+
+      <h3>One ladder</h3>
+      <ol class="steps">
+        <li class="node model"><i>1</i><b>LLM</b><span>text in, text out; a pure function (chapter 1)</span></li>
+        <li class="node retrieval"><i>2</i><b>RAG</b><span>your code searches first; a handler with a query (chapter 4)</span></li>
+        <li class="node flow"><i>3</i><b>Workflow</b><span>your code chains several calls; a pipeline of jobs</span></li>
+        <li class="node flow"><i>4</i><b>Agent</b><span>the model picks the next step; a worker deciding its next call</span></li>
+      </ol>
+      <p class="caption">Each rung adds one thing to the one below, and they combine: RAG often sits inside an agent,
+        as its search tool. "Agentic AI" is not a fifth rung. It is the name for systems that use the agent rung for
+        part of their work. An agent is a thing; agentic AI is a kind of system. The next book in the series,
+        <cite>Agents at Work</cite> (in progress), starts from the top rung.</p>
     </section>
 
     <section data-s="when">

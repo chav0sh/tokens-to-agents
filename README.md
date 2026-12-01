@@ -57,6 +57,7 @@ and it works offline. Start with "The whole system on one page".
 | File | What it shows | Chapters |
 |---|---|---|
 | `app/assistant.py` | The assistant in one file: chunking, embeddings, keyword and vector search, rank fusion, reranking, the model call | 1 to 9 |
+| `app/ingest.py` | One real PDF (`app/travel-policy.pdf`) through the indexing pipeline: load, clean, split, label, embed, search; with and without overlap | 9 |
 | `app/graph.py` | An org chart in Neo4j, and GraphRAG: handbook passages plus facts from the graph | 10, 11 |
 | `app/agent.py` | Tool calling, a workflow, an agent loop, and the same flow as a LangGraph graph with memory | 12 to 16 |
 | `app/mcp_server.py`, `app/mcp_client.py` | A tool behind the Model Context Protocol | 16 |
@@ -85,6 +86,7 @@ cp .env.example .env             # then paste your key after NVIDIA_API_KEY=
 uv run python app/assistant.py --eval                                    # the search scoreboard (no key)
 uv run python app/assistant.py --explain "When do I need FIN-140?"       # what each search found (no key)
 uv run python app/assistant.py "What do I do if my computer is stolen?"  # one answer from the model
+uv run python app/ingest.py                                              # chapter 9: one PDF, stage by stage (no key)
 uv run python app/agent.py                                               # tools, workflow, agent, LangGraph
 uv run python app/mcp_client.py                                          # starts the MCP server and calls its tool
 uv run python app/reliability.py evals                                   # also: attacks, trace

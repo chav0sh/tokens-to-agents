@@ -27,6 +27,13 @@ Ideas used, and where each came from. Restated in our own words on the pages.
   stolen-computer question.
 - The HNSW drawing in chapter 6 is a sketch, not computed. The 200-page handbook sizes in chapter 9 are arithmetic
   on assumed inputs (100,000 words, 400-token chunks, 50 overlap).
+- Chapter 9's "one real PDF, stage by stage" (added 2026-11-30) is the output of `app/ingest.py` on
+  `app/travel-policy.pdf`, printed by Edge (headless, `--no-pdf-header-footer`) from `app/travel-policy.html`.
+  The policy is written by us, consistent with the handbook (FIN-104, FIN-140, 14 days, a lost device within 24
+  hours). Token counts are the embedding model's own (`TextEmbedding.token_count`, including its two special
+  tokens). Two words of section 3 were adjusted until the 200-token cut fell between the business-class rule and
+  its overnight exception; the page says the cut position comes from the count. The "section 140" bug is real: it
+  was the first run's output.
 
 ## Not from the books and not run
 

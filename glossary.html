@@ -21,7 +21,9 @@
       </div>
       <table id="terms">
         <tr><th>Term</th><th>Meaning</th><th>Ch.</th></tr>
-        <tr><td><strong>Agent</strong></td><td>A system in which the model decides, step by step, which tool to call next, in a loop.</td><td><a href="13-workflows-and-agents.html">13</a></td></tr>
+        <tr><td><strong>Agent</strong></td><td>A model in a loop that decides, step by step, which tool to call next or when to answer. Your code runs the tools.</td><td><a href="13-workflows-and-agents.html">13</a></td></tr>
+        <tr><td><strong>Agentic AI</strong></td><td>The name for systems where the model decides which steps to take for part of the work: an agent, agentic RAG, several agents. A kind of system, not a component.</td><td><a href="13-workflows-and-agents.html">13</a></td></tr>
+        <tr><td><strong>Agentic RAG</strong></td><td>RAG where the model decides whether, where and how to search, judges what came back, and searches again. Named here; the next book, <cite>Agents at Work</cite> (in progress), covers it.</td><td><a href="04-rag.html">4</a></td></tr>
         <tr><td><strong>ANN (approximate nearest neighbour)</strong></td><td>Finding the closest vectors quickly by accepting that a few may be missed.</td><td><a href="06-vector-databases.html">6</a></td></tr>
         <tr><td><strong>BM25</strong></td><td>The standard formula for ranking documents by the words they share with a query.</td><td><a href="07-keyword-search.html">7</a></td></tr>
         <tr><td><strong>Chain of thought</strong></td><td>Asking the model to write its reasoning before its answer.</td><td><a href="02-prompts.html">2</a></td></tr>
@@ -40,7 +42,7 @@
         <tr><td><strong>Function calling</strong></td><td>See <em>tool calling</em>.</td><td><a href="12-tool-calling.html">12</a></td></tr>
         <tr><td><strong>Gateway</strong></td><td>One service in front of all model calls: keys, limits, fallbacks, logging.</td><td><a href="19-monitoring.html">19</a></td></tr>
         <tr><td><strong>Graph database</strong></td><td>A database of nodes and the relationships between them, built for following connections.</td><td><a href="10-graph-databases.html">10</a></td></tr>
-        <tr><td><strong>GraphRAG</strong></td><td>Using a graph as a source of context. Covers several designs, from a fixed lookup to a graph built from documents.</td><td><a href="11-graphrag.html">11</a></td></tr>
+        <tr><td><strong>GraphRAG</strong></td><td>Using a graph as a source of context, usually next to the text chunks. Covers several designs, from a fixed lookup to a graph built from documents.</td><td><a href="11-graphrag.html">11</a></td></tr>
         <tr><td><strong>Guardrail</strong></td><td>A check around the model: on the input, on the output, or on what its tools may do.</td><td><a href="18-guardrails.html">18</a></td></tr>
         <tr><td><strong>Evaluation-driven development</strong></td><td>Writing the eval cases and criteria before building, as test-driven development writes tests before code.</td><td><a href="17-evals.html">17</a>, <a href="24-build-plan.html">24</a></td></tr>
         <tr><td><strong>Hallucination</strong></td><td>A fluent statement that is not supported by the facts or the context. The chapters call it an invented answer.</td><td><a href="02-prompts.html">2</a>, <a href="17-evals.html">17</a></td></tr>

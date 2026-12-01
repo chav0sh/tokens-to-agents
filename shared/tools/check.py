@@ -7,6 +7,7 @@ Run from the repository root (no output and exit 0 means fine):
 import json
 import re
 import sys
+from html import unescape
 from pathlib import Path
 
 if len(sys.argv) != 2:
@@ -49,11 +50,30 @@ def main() -> int:
             if 'class="refs"' not in html and 'class="ref-card' not in html:
                 problems.append(f"{page.name}: no book references")
 
+    problems += _code_not_in_source()
     problems += _missing_lab_numbers()
     problems += _missing_book_refs()
     problems += _broken_canvases()
     print("\n".join(problems), end="\n" if problems else "")
     return 1 if problems else 0
+
+
+def _code_not_in_source() -> list[str]:
+    """A code block with data-from="app/x.py" shows code from that file: every line of it must be in the file
+    (whitespace at the ends ignored; a line that is only "…" marks lines left out). Pages cannot drift from the app."""
+    problems = []
+    for page in sorted(BOOK.glob("*.html")):
+        html = page.read_text(encoding="utf-8")
+        for source, code in re.findall(r'<pre class="code" data-from="([^"]+)"><code>(.*?)</code></pre>', html, re.S):
+            path = BOOK / source
+            if not path.exists():
+                problems.append(f"{page.name}: code from a missing file {source}")
+                continue
+            lines = {line.strip() for line in path.read_text(encoding="utf-8").splitlines()}
+            for line in unescape(code).splitlines():
+                if line.strip() and line.strip() != "…" and line.strip() not in lines:
+                    problems.append(f"{page.name}: a line not in {source}: {line.strip()[:70]}")
+    return problems
 
 
 def _missing_lab_numbers() -> list[str]:

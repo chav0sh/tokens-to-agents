@@ -76,6 +76,21 @@
       </table>
       <p>When someone proposes "GraphRAG", ask which of the four they mean. They differ by an order of magnitude
         in cost and effort.</p>
+
+      <h3>Chunks or a graph?</h3>
+      <p>Two ways to store what the documents and systems know, so it can be found later. In this chapter's
+        question, each holds half of the answer.</p>
+      <table>
+        <tr><th></th><th>Chunks (chapters 5 to 9)</th><th>A graph (chapter 10)</th></tr>
+        <tr><td><strong>What is stored</strong></td><td>Pieces of the handbook's text, with labels</td><td>People, roles, and who reports to whom</td></tr>
+        <tr><td><strong>How it is found</strong></td><td>By meaning and by keywords</td><td>By a query that follows relationships</td></tr>
+        <tr><td><strong>Keeps</strong></td><td>The wording: "needs a director's approval"</td><td>Exact connections: Maria Lind → Jonas Berg → Sara Holm</td></tr>
+        <tr><td><strong>Loses</strong></td><td>Links between facts in different chunks</td><td>The wording, and anything the schema did not plan for</td></tr>
+        <tr><td><strong>Cost to build</strong></td><td>Split and embed</td><td>A schema, loading the data, keeping it in sync; or a model extracting it from documents (the third design above)</td></tr>
+        <tr><td><strong>In back-end terms</strong></td><td>A full-text search index over documents</td><td>Tables joined by foreign keys</td></tr>
+      </table>
+      <p>Most systems with a graph keep the chunks too, as this one does: chunks for the text, the graph for the
+        connections.</p>
     </section>
 
     <section data-s="when">
