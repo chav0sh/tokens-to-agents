@@ -176,8 +176,9 @@ def retrieve(question):
         <tr><td>Fused, then reranked</td><td>12/12</td><td>12/12</td></tr>
       </table>
       <p>Two honest readings. First: fusion on its own made first place <em>worse</em> than vector search alone,
-        8 against 11, because every disagreement between the lists became a tie or a wrong winner. What fusion
-        guarantees is the second column: the right chunk is always a candidate. The reranker turns that into the
+        8 against 11, because every disagreement between the lists became a tie or a wrong winner. What fusion kept
+        is the second column: on these 12 questions the right chunk was always among the candidates, because vector
+        search had already found it. Fusion can only keep what one of the searches found. The reranker turns that into the
         first column.</p>
       <p>Second: this is 12 questions over 14 chunks. The numbers show the mechanism; they are not a benchmark.
         On your data the gaps will differ, which is why you keep your own scoreboard.</p>

@@ -136,7 +136,7 @@ Answer in one or two sentences, then the source.</pre><small><b>The question</b>
       <h3>When a RAG answer is wrong, look here first</h3>
       <table>
         <tr><th>Symptom</th><th>Cause</th><th>Where to fix it</th></tr>
-        <tr><td>The right chunk was not retrieved.</td><td>The search missed it. The most common failure by far.</td><td>Retrieval: chapters 5 to 9.</td></tr>
+        <tr><td>The right chunk was not retrieved.</td><td>The search missed it. Often the first thing to check.</td><td>Retrieval: chapters 5 to 9.</td></tr>
         <tr><td>The right chunk was retrieved, the answer ignores it.</td><td>Too many chunks, or a vague prompt.</td><td>Fewer, better chunks; the prompt (chapter 2).</td></tr>
         <tr><td>The answer states something no chunk says.</td><td>The model filled a gap from memory.</td><td>"Use only the passages", a way out, and a check (chapter 18).</td></tr>
         <tr><td>The answer is right but outdated.</td><td>The index was built from old documents.</td><td>Re-index when documents change (chapter 9).</td></tr>
@@ -171,7 +171,7 @@ Answer in one or two sentences, then the source.</pre><small><b>The question</b>
       <p class="caption">This chapter builds classic RAG: your code retrieves the passages, the same way for every
         question, and the model answers from what came back. Two well-known variants build on it. <strong>GraphRAG</strong> also searches a graph of facts and their
         connections (chapter 11). <strong>Agentic RAG</strong> lets the model decide when and what to search, judge what
-        came back and search again; the next book in the series, <cite>Agents at Work</cite> (in progress), covers it.</p>
+        came back and search again; the next book in the series, <cite>Agents at Work</cite>, covers it.</p>
     </section>
 
     <section data-s="tools">

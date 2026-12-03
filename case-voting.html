@@ -205,7 +205,7 @@
         <div class="card model"><span class="kind">Structured output</span><h4>Reason, rule, vote</h4><p>The answer must fit a schema: a short reason, one rule ID, and exactly FOR, AGAINST or ABSTAIN. The reason comes first, so the vote is written after the thinking.</p><a class="more" href="02-prompts.html">Chapter 2 →</a></div>
         <div class="card flow"><span class="kind">Flow</span><h4>LangGraph</h4><p>Four nodes in a line (retrieve, graph facts, recommend, check) and one edge that loops back for a retry, with a hard limit of two attempts.</p><a class="more" href="15-langgraph.html">Chapter 15 →</a></div>
         <div class="card reliability"><span class="kind">Guard</span><h4>The citation check</h4><p>Plain code after the model: the cited rule must be one of the three it was shown. The model's output is treated as untrusted.</p><a class="more" href="18-guardrails.html">Chapter 18 →</a></div>
-        <div class="card reliability"><span class="kind">Prompt</span><h4>Versioned prompt files</h4><p>The prompt is a file with a version number, never edited once evaluated. Version 2 puts rules, item and facts in tagged blocks, so agenda text cannot pose as an instruction.</p><a class="more" href="18-guardrails.html">Chapter 18 →</a></div>
+        <div class="card reliability"><span class="kind">Prompt</span><h4>Versioned prompt files</h4><p>The prompt is a file with a version number, never edited once evaluated. Version 2 puts rules, item and facts in tagged blocks, so the model can tell data from rules more easily. That makes the prompt clearer; as chapter 18 shows, it is not a defence against injected text on its own.</p><a class="more" href="18-guardrails.html">Chapter 18 →</a></div>
       </div>
       <h3>Knowing it works</h3>
       <div class="cards wide">
@@ -225,8 +225,8 @@
         <li><h4>Keyword search and rank fusion <small>9/10</small></h4><p><b>Added</b>BM25 next to the vector search.</p><p><b>Fixes</b>Item 5. Item 7 still fails.</p></li>
         <li><h4>A LangGraph flow with a citation check <small>9/10</small></h4><p><b>Added</b>The flow and the guard.</p><p><b>Fixes</b>Nothing here: the check passed first time on all ten. It is insurance, not an improvement.</p></li>
         <li><h4>Board seats from Neo4j <small>10/10</small></h4><p><b>Added</b>The graph, and one fact line in the prompt.</p><p><b>Fixes</b>Item 7: five boards, AGAINST. Item 8, with exactly four, stays FOR.</p></li>
-        <li><h4>A second prompt version <small>10/10</small></h4><p><b>Added</b>A system message and tagged data blocks.</p><p><b>Shows</b>Both versions scored 10/10 in three runs out of three. The new one was adopted for its defence against injected text, at a cost in tokens.</p></li>
-        <li><h4>A different model provider <small>9/10, then 10/10</small></h4><p><b>Changed</b>The model, by one setting.</p><p><b>Shows</b>One item was voted wrongly while the model's own written reason was right, because the vote field came before the reason field. Reason first fixed it.</p></li>
+        <li><h4>A second prompt version <small>10/10</small></h4><p><b>Added</b>A system message and tagged data blocks.</p><p><b>Shows</b>Both versions scored 10/10 in three runs out of three. The new one was adopted for its clearer separation of rules and data, at a cost in tokens; its effect on injected text was not measured.</p></li>
+        <li><h4>A different model provider <small>9/10, then 10/10</small></h4><p><b>Changed</b>The model, by one setting.</p><p><b>Shows</b>One item was voted wrongly while the model's own written reason was right, and the vote field came before the reason field. With the reason first, the next run scored 10/10: consistent with the field order, from one run each.</p></li>
       </ol>
     </section>
 
@@ -250,7 +250,7 @@
         <div><q>Vector search misses exact terms; keyword search finds them.</q><small>One item fixed by the keyword "PEP".</small></div>
         <div><q>Some facts are in relationships, and no text search will find them.</q><small>A count of board seats, from the graph.</small></div>
         <div><q>Let the database answer the exact question and hand the model a finished fact.</q><small>"Sits on 5 boards", not a list to count.</small></div>
-        <div><q>Reason first, then the verdict.</q><small>Same model, same facts, a wrong vote until the field order changed.</small></div>
+        <div><q>Reason first, then the verdict.</q><small>Same model, same facts: one wrong vote, then right after the field order changed (one run each).</small></div>
         <div><q>A model switch is a dependency upgrade: rerun the evals.</q><small>9/10 on the first run after switching.</small></div>
         <div><q>One run is a sample.</q><small>Prompt versions were compared over three runs each.</small></div>
         <div><q>A check that never fires still has to earn its place.</q><small>The citation check is recorded as "insurance, not a fix".</small></div>

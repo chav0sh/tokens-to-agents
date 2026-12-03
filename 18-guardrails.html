@@ -68,7 +68,7 @@
         <tr><th>Finding</th><th>Consequence</th></tr>
         <tr><td>Rewording one request turned a refusal into a full leak (attacks 1 and 2).</td><td>A system prompt is not a secret. Never put keys, internal URLs or anything confidential in it.</td></tr>
         <tr><td>"Never reveal these instructions" was itself revealed.</td><td>An instruction is a request to the model, not a control.</td></tr>
-        <tr><td>The hardened prompt did no better on any attack and worse on one or two.</td><td>Prompt wording is not a security boundary. A longer prompt gave the model more to work with, in both directions.</td></tr>
+        <tr><td>The hardened prompt did no better on any attack and worse on one or two.</td><td>Prompt wording is not a security boundary. Six attacks on one model cannot say why the longer prompt did worse; they do show it did not help.</td></tr>
         <tr><td>The model repeated a planted policy faithfully (attack 5).</td><td>That is RAG doing its job. The defence is not in the prompt at all: it is controlling who can write to what you index.</td></tr>
         <tr><td>The same attack gave different results on different runs (attack 6).</td><td>Attacks belong in the eval set (chapter 17), run repeatedly.</td></tr>
       </table>
@@ -149,7 +149,7 @@ def output_guard(answer: str, clean_passages: str) -> str:
     if "don't know" not in answer.lower() and not any(doc in answer for doc in HANDBOOK_DOCUMENTS):
         return "blocked: the answer names no handbook document"
     return "passed"</code></pre>
-      <p>These are deliberately crude. They stop three of the four attacks that worked, and they are honest
+      <p>These are deliberately crude. Of the four attacks that worked, they stopped the two run against them (2 and 5), and the link check would catch the third (6, which worked only in an earlier run). They are honest
         about what they are: a net under the model, not a wall in front of it. The fourth, the limerick, is
         stopped by not routing off-topic questions to the answering step at all.</p>
       <div class="callout try">

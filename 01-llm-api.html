@@ -120,7 +120,7 @@
         <tr><th>Level</th><th>How</th><th>What can go wrong</th></tr>
         <tr><td>Ask in the prompt</td><td>"Answer as JSON with keys …"</td><td>Extra text around the JSON, a missing key, broken syntax.</td></tr>
         <tr><td>JSON mode</td><td>An API switch: the output is valid JSON.</td><td>Valid JSON, but maybe not <em>your</em> shape.</td></tr>
-        <tr><td>Structured output</td><td>You pass a schema; the provider limits each token to what the schema allows.</td><td>The shape is right. The <em>values</em> can still be wrong.</td></tr>
+        <tr><td>Structured output</td><td>You pass a schema. Depending on the provider and library, either the provider limits each token to what the schema allows, or the model is made to call a "tool" whose arguments are your schema (chapter 12).</td><td>The shape is right. The <em>values</em> can still be wrong.</td></tr>
       </table>
       <p>Whatever the level, treat the output like user input from the internet: parse it, validate it, and
         decide what happens when it fails.</p>
@@ -175,6 +175,7 @@ llm = ChatNVIDIA(
     temperature=0,               # the most likely token every time: repeatable
     max_completion_tokens=200,   # cap the answer, and the bill
     timeout=60,                  # a hung call fails instead of freezing the request
+    model_kwargs={"chat_template_kwargs": {"enable_thinking": False}},  # this model reasons first unless told not to
 )
 
 reply = llm.invoke([

@@ -23,7 +23,7 @@
         <tr><td>"The assistant gave me a wrong answer yesterday."</td><td>The question, the retrieved chunks, the exact prompt, the answer, the prompt version and the model.</td></tr>
         <tr><td>The monthly bill doubles.</td><td>Tokens in and out, per call, per feature, per user.</td></tr>
         <tr><td>Answers take four seconds.</td><td>Time per step, to know which step to fix.</td></tr>
-        <tr><td>Quality drops with no deploy on your side.</td><td>The model version per call, and an eval score over time.</td></tr>
+        <tr><td>Behaviour changes with no deploy on your side: worse answers, or requests that suddenly fail.</td><td>The model version per call, and an eval score over time.</td></tr>
       </table>
       <p>The last row is not hypothetical. While chapter 13 was being written, the model provider started
         rejecting one kind of request (structured output with a particular schema) with an HTTP 400 error. The
@@ -99,7 +99,7 @@
       </table>
       <p>The last row is what a semantic cache is for. Before reaching for one, remember chapter 5: to the
         embedding model, "When do I need FIN-140?" and the FIN-401 chunk scored 0.72, higher than the right one.
-        A semantic cache with a loose threshold would hand one form's answer to a question about another, with
+        Look-alike codes embed close together, so a semantic cache with a loose threshold would hand one form's answer to a question about another, with
         no model involved to notice. If you use one, set the threshold with an eval and keep it tight.</p>
       <p><strong>Prompt caching</strong> rewards one habit: put what never changes (instructions, tool
         descriptions, examples) at the start of the prompt and what changes (passages, the question) at the end.
@@ -148,7 +148,7 @@
       <table>
         <tr><th>Slot</th><th>Common names</th><th>Notes</th></tr>
         <tr><td>Logging</td><td><strong>Your own table or log lines (this book)</strong></td><td>A <code>runs</code> table with the fields above answers most questions for a long time.</td></tr>
-        <tr><td>Tracing and evals</td><td>LangSmith · Langfuse · Arize Phoenix · OpenTelemetry</td><td>They show each request as a tree of steps with prompts and tokens. Langfuse and Phoenix are open source.</td></tr>
+        <tr><td>Tracing and evals</td><td>LangSmith · Langfuse · Arize Phoenix · OpenTelemetry</td><td>They show each request as a tree of steps with prompts and tokens. Langfuse and Phoenix can be self-hosted; check each licence.</td></tr>
         <tr><td>Gateways</td><td>LiteLLM · Portkey · OpenRouter</td><td>One endpoint over many providers, with keys, limits and fallbacks.</td></tr>
         <tr><td>Caches</td><td>Redis or your database for exact matches · GPTCache or a vector database for semantic ones</td><td>An exact cache is a dictionary with an expiry.</td></tr>
       </table>

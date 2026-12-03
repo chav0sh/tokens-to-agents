@@ -56,9 +56,10 @@
         <tr><td><strong>3. The resolved fact</strong></td><td>For Maria Lind, "a director" means Sara Holm (Director of Engineering).</td><td>"…Based on the org chart, 'a director' means <strong>Sara Holm</strong> (Director of Engineering)." <br>Right.</td></tr>
       </table>
       <p>Attempt 2 handed the model raw data and left the reasoning to it: walk up the chain, find the first
-        director. A small model did that badly. Attempt 3 let the database do the walking, with the "nearest
-        director" query from chapter 10, and phrased the result in the handbook's own words. The same phrasing
-        answered four out of four different employees' questions correctly.</p>
+        director. In this run the small model got it wrong. Attempt 3 let the database do the walking, with the
+        "nearest director" query from chapter 10, and phrased the result in the handbook's own words. The same
+        phrasing answered the same question for four different employees correctly (one run each, checked by
+        reading the answers; only Maria's is shown).</p>
       <div class="callout graphdb">
         <p><strong>Let each part do what it is good at.</strong> Exact questions about structure belong in a
           query: the database is never "roughly right" about who reports to whom. The model's job is to read the
@@ -160,8 +161,8 @@ passages += [f"[Org chart] {fact}" for fact in graph_facts(question)]           
         people should not get answers about someone else by typing a name.</p>
       <div class="callout">
         <p><strong>No scoreboard change.</strong> The 12 test questions are all answered from the handbook, so
-          they still score 12/12. Graph questions need their own test cases; the four used above were checked by
-          reading the answers. Chapter 17 turns that into a proper eval.</p>
+          they still score 12/12. Graph questions need their own test cases; the four employees' questions above were checked
+          by reading the answers. Chapter 17 turns that into a proper eval.</p>
       </div>
       <div class="callout try">
         <p><strong>Try it.</strong> With Neo4j running and a model key set:

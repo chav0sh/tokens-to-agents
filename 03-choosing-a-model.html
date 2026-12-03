@@ -134,8 +134,10 @@
       <p class="eyebrow">In the docs assistant</p>
       <h2>One small model, behind one function</h2>
       <p>The assistant answers from passages it is given, which is a bounded task: a small, fast hosted model.
-        The choice lives in exactly one place, so the model can be swapped without touching the rest of the app.
-        It is the same idea as hiding a payment provider behind an interface.</p>
+        In a real app the choice should live in exactly one place, so the model can be swapped without touching the
+        rest of the code. It is the same idea as hiding a payment provider behind an interface. (This book's app
+        keeps one file per idea, so each script creates its model itself; the pattern below is what you would write
+        once the app grows past a few files.)</p>
       <pre class="code"><code>import os
 from langchain_core.language_models import BaseChatModel
 from langchain_google_genai import ChatGoogleGenerativeAI

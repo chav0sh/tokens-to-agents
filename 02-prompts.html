@@ -166,8 +166,9 @@ messages = prompt.invoke({
 reply = llm.invoke(messages)      # llm from chapter 1</code></pre>
       <p>Two things to notice. The rules live in the <code>system</code> message and the request is repeated at
         the end of the <code>human</code> message: start and end, the two places the model reads best. And the
-        user's question fills a hole in a template; it never gets to rewrite the rules above it. Chapter 18
-        shows why that separation matters.</p>
+        user's question fills a hole in a template, so it cannot change the rules your code wrote. The model still
+        reads it next to them, though, and an instruction hidden in a question can still be followed. Chapter 18
+        shows why the separation matters and why it is not enough on its own.</p>
       <div class="callout try">
         <p><strong>Try it.</strong> Delete the sentence "If they don't contain the answer, say you don't know"
           and ask something the passage does not cover. Then put it back. That one sentence is the difference

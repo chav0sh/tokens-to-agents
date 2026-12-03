@@ -42,3 +42,6 @@ Ideas used, and where each came from. Restated in our own words on the pages.
 - LangGraph interrupts (human in the loop), resume after a crash, the SQLite and Postgres savers; MCP resources,
   prompts and the HTTP transport: described from documentation and general knowledge.
 - The tables of alternative frameworks and memory products.
+- Chapter 13 and the glossary, "harness" (added 2026-12-03): the word as Agents at Work defines it (agent = model +
+  harness; harness engineering); sources there (OpenAI, 11 Feb 2026; LangChain, 17 Feb 2026; Anthropic, 26 Nov 2025).
+  No number from them is used in this book.

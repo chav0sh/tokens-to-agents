@@ -70,6 +70,11 @@
       </table>
       <p>Three model calls, a correct answer, and a search query the model wrote on its own. That is the appeal:
         you wrote two tools and a loop, and it worked out the rest.</p>
+      <p>The model chose; everything around it was your code: the loop and when it stops, the tools and what they
+        return, what goes back to the model each time. Agent products call that code the <strong>harness</strong>:
+        agent = model + harness. Much of what makes an agent reliable or safe lives there, so improving it, known as
+        harness engineering, can move results as much as changing the model. <cite>Agents at Work</cite> builds one
+        part by part. (An <em>eval harness</em> is something else: the code that runs a test set, as in chapter 17.)</p>
 
       <h3>The workflow, and a bug</h3>
       <p>The workflow uses two model calls: one to route the question, one to write the answer. The first
@@ -136,7 +141,7 @@ if days_requested > left:
       <p class="caption">Each rung adds one thing to the one below, and they combine: RAG often sits inside an agent,
         as its search tool. "Agentic AI" is not a fifth rung. It is the name for systems that use the agent rung for
         part of their work. An agent is a thing; agentic AI is a kind of system. The next book in the series,
-        <cite>Agents at Work</cite> (in progress), starts from the top rung.</p>
+        <cite>Agents at Work</cite>, starts from the top rung.</p>
     </section>
 
     <section data-s="when">

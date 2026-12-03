@@ -138,7 +138,7 @@
               <li>Hybrid search runs both and merges the two result lists, often with reciprocal rank fusion, which uses only each result's position in its list.</li>
               <li>A reranker can then read the question together with each result and reorder them. In this book, out of 12 questions: keyword 7, vector 11, both merged 8, merged and reranked 12.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"Merging scored lower than vector search alone. Why keep it?" It brought the right chunk into the candidates, and the reranker then put it first.</dd>
+            <dt>Follow-up</dt><dd>"Merging scored lower than vector search alone. Why keep it?" Honestly, on this book's 12 questions it did not need to: vector search's top three already held every right chunk, and the reranker did the work. Keep keyword search for exact codes that embeddings can miss on other data, and measure vector search plus a reranker alone before deciding.</dd>
             <dt class="avoid">Avoid</dt><dd>Adding hybrid search and a reranker without a test that shows they help. Each one adds code, time and tuning.</dd>
             <dt>Learn it</dt><dd><a href="07-keyword-search.html">Chapter 7</a>, <a href="08-hybrid-search.html">chapter 8</a></dd>
           </dl></div></details>
@@ -196,7 +196,7 @@
               <li>Use an agent when the steps cannot be known in advance, and a wrong step is cheap to notice and undo.</li>
               <li>An agent always needs limits: a maximum number of steps, a time limit, a cost limit, and a person approving any action that changes something.</li>
             </ol></dd>
-            <dt>Follow-up</dt><dd>"How do you test the step that sorts questions into paths?" Like any classifier: labelled questions and a score. In this book, three examples per category raised it from 5 or 6 of 8 to 7 of 8.</dd>
+            <dt>Follow-up</dt><dd>"How do you test the step that sorts questions into paths?" Like any classifier: labelled questions and a score. In this book, a one-sentence definition and three examples per category raised it from 5 or 6 of 8 to 7 of 8.</dd>
             <dt class="avoid">Avoid</dt><dd>"Agents are the future, so I'd build an agent."</dd>
             <dt>Learn it</dt><dd><a href="13-workflows-and-agents.html">Chapter 13</a></dd>
           </dl></div></details>

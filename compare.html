@@ -270,8 +270,8 @@
       </div>
       <div class="callout reliability">
         <p><strong>Combining is not automatically better.</strong> One search alone already did well, and two
-          searches <em>without</em> a reranker ranked first place worse, because their disagreements became
-          ties. (<a href="08-hybrid-search.html">Chapter 8</a>)</p>
+          searches <em>without</em> a reranker ranked first place worse, mostly because their disagreements became
+          ties, and once because a wrong chunk found by both searches outranked the right one. (<a href="08-hybrid-search.html">Chapter 8</a>)</p>
       </div>
 
       <h3>The ladder</h3>
@@ -301,7 +301,7 @@
           <p class="eg"><b>Example.</b> 50,000 help articles embedded once and stored in Qdrant; each question is embedded and matched in milliseconds. Under a few thousand chunks, a plain loop does the database's job.</p></div>
         <div class="card retrieval"><span class="badge meaning">Very common</span><h4>Vector + keyword search</h4>
           <p>Their blind spots are opposite. Vector search misses exact terms; keyword search misses paraphrases. Together, the right chunk is almost always among the candidates.</p>
-          <p class="eg"><b>Example.</b> "My laptop was stolen" is found by meaning, "form FIN-140" by its exact code. In this book, both together found the right chunk for 12 of 12 questions.</p></div>
+          <p class="eg"><b>Example.</b> "My laptop was stolen" is found by meaning, "form FIN-140" by its exact code. In this book, both searches and then a reranker put the right chunk first for 12 of 12 questions; vector search alone already had it in its top three every time.</p></div>
         <div class="card retrieval"><span class="badge meaning">Add the reranker</span><h4>Hybrid search + reranker</h4>
           <p>Fusion merges the two lists but cannot judge between them. A reranker reads the question next to each candidate and puts the best one first.</p>
           <p class="eg"><b>Example.</b> The two searches disagreed on FIN-140 against FIN-401 and fusion tied them. The reranker picked the right one: 8 of 12 became 12 of 12.</p></div>
@@ -479,7 +479,7 @@
         <tr><td>2. Support bot</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td></td><td class="on">●</td><td class="some">workflow</td><td class="on">●</td></tr>
         <tr><td>3. Enterprise search</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="some">often</td><td></td><td class="some">fixed</td><td class="on">●</td></tr>
         <tr><td>4. Product search</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td></td><td></td><td class="some">fixed</td><td></td></tr>
-        <tr><td>5. Coding assistant</td><td class="some">often</td><td class="on">●</td><td></td><td></td><td class="on">●</td><td class="some">agent</td><td class="on">●</td></tr>
+        <tr><td>5. Coding assistant</td><td class="some">sometimes</td><td class="on">●</td><td></td><td></td><td class="on">●</td><td class="some">agent</td><td class="on">●</td></tr>
         <tr><td>6. Business data</td><td class="some">schema</td><td></td><td></td><td></td><td class="on">●</td><td class="some">fixed + retry</td><td class="on">●</td></tr>
         <tr><td>7. Fraud, recommendations</td><td class="some">sometimes</td><td></td><td></td><td class="on">●</td><td></td><td class="some">fixed</td><td class="some">optional</td></tr>
         <tr class="you"><td><strong>8. Knowledge assistant</strong></td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="on">●</td><td class="some">workflow</td><td class="on">●</td></tr>

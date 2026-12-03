@@ -125,7 +125,7 @@
         <tr><th>Need</th><th>Start with</th><th>Note</th></tr>
         <tr><td>A model</td><td>Any provider with a free tier, or Ollama on your own machine</td><td>Small models are enough to learn everything in this book.</td></tr>
         <tr><td>Project and packages</td><td><code>uv</code></td><td>Creates the project and a lock file, like Bundler or Go modules.</td></tr>
-        <tr><td>Model client</td><td><code>langchain</code> plus one provider package</td><td>Or the provider's own SDK.</td></tr>
+        <tr><td>Model client</td><td><code>langchain-core</code> plus one provider package (<code>langchain</code> too for ready-made agents)</td><td>Or the provider's own SDK.</td></tr>
         <tr><td>Embeddings and reranking</td><td><code>fastembed</code></td><td>Runs on a laptop CPU, no key.</td></tr>
         <tr><td>Vector search</td><td><code>qdrant-client</code> with <code>":memory:"</code></td><td>No server until you need one.</td></tr>
         <tr><td>Keyword search</td><td><code>rank-bm25</code></td><td>In memory.</td></tr>

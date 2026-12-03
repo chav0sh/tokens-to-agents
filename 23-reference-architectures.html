@@ -63,7 +63,7 @@
             <div><dt>Interface</dt><dd>A chat widget with a way to reach a person. Staff receive hand-offs with a summary.</dd></div>
             <div><dt>Tools</dt><dd>Look up the account or order, open a ticket, hand off.</dd></div>
             <div><dt>Database</dt><dd>Help articles in a hybrid search index. Accounts stay in their own system.</dd></div>
-            <div><dt>Budget</dt><dd>Two small-model calls, about 2 s. $0.000965 per message: about $48 for 50,000 a month.</dd></div>
+            <div><dt>Budget</dt><dd>Two small-model calls, about 2 s, with the source check in code (a model judge for "supported?" would be a third call). $0.000965 per message: about $48 for 50,000 a month.</dd></div>
           </dl>
           <ul class="decisions">
             <li><strong>A workflow, not an agent.</strong> The kinds of request are known, and cost and behaviour must be predictable in front of customers.</li>
@@ -132,7 +132,7 @@
           </dl>
           <ul class="decisions">
             <li><strong>An agent, because the steps depend on what it finds.</strong> A VPN problem may be an expired password, a missing group or a broken device.</li>
-            <li><strong>Read tools are free to use; write tools stop for confirmation.</strong> Looking things up is safe to get wrong. Changing access is not.</li>
+            <li><strong>Read tools run without confirmation, but only over what this person may see; write tools stop for confirmation.</strong> A wrong lookup can be corrected; a wrong change to access may not be.</li>
             <li><strong>A short allow-list of actions,</strong> each with narrow permissions. The agent can do exactly what its tools allow, whatever any text tells it (<a href="18-guardrails.html">chapter 18</a>).</li>
             <li><strong>A ceiling on steps and spend,</strong> and every tool call logged: the audit trail and the only way to debug it.</li>
             <li><strong>Eval: scripted scenarios in a test environment.</strong> Judge the end state and the path: no forbidden action, not too many steps.</li>
